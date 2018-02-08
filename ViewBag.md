@@ -1,1 +1,2 @@
-Lorsqu'on met une variable dans le ViewBag, c'est la référence de la variable qui est stockée, pas la valeur. Cela signifie qu'on peut modifier la valeur d'une variable après l'avoir mise dans le ViewBag. 
+Lorsqu'on met un objet dans le ViewBag, c'est une référence à l'objet qui est stockée, pas une copie. Cela signifie qu'on peut en modifier la valeur après l'avoir mis dans le ViewBag. 
+Ce principe n'est pas valable pour les types scalaires (int, float, string, ...)
