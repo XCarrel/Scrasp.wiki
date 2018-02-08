@@ -1,0 +1,9 @@
+# Paramètres optionnels
+
+Avec la déclaration `public void getSomething (string name, int level)` on est obligé de spécifier les deux paramètres `name` et `level` lors de l'appel.
+
+Si on veut permettre de se passer de level par exemple on a deux possibilités:
+
+1. Rendre level optionnel avec `public void getSomething (string name, int level=0)`. On pourra alors faire l'appel `object.getSomething("mystuff")`, level vaudra 0 à l'intérieur de la méthode.
+
+2. Surcharger getSomething en la déclarant deux fois: `public void getSomething (string name, int level)` et `public void getSomething (string name)`
