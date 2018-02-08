@@ -1,1 +1,0 @@
-Lorsqu'on met une variable dans le ViewBag, c'est la référence de la variable qui est stockée, pas la valeur. Cela signifie qu'on peut modifier la valeur d'une variable après l'avoir mise dans le ViewBag. 
