@@ -11,7 +11,7 @@ Lorsque l'on veut lire les données d'un joueur précis, on a deux modes lecture
 
 Les deux méthodes produiront exactement le même résultat visible lorsque l'on passera l'objet `myplayer` à la vue. Mais en termes de base de données, utilisation mémoire et timing, ce n'est pas du tout pareil!
 
-Après avoir chargé `myplayer` en mode "Lazy", on ne sait pas quelle est son équipe. Le champ `Teams_id` contient la valeur (int) de la clé étrangère, mais la propriété de navigation `Team` est vide. Ce n'est que lorsqu'on voudra lire la propriété de navigation (dans la vue par exemple) que l'objet `Team` sera chargé depuis la base de données. On aura donc:
+Après avoir chargé `myplayer` en mode "Lazy", on ne sait pas quelle est son équipe. L'attribut `Teams_id` contient la valeur (int) de la clé étrangère, mais la propriété de navigation `Team` est vide. Ce n'est que lorsqu'on voudra la lire (dans la vue par exemple) que l'objet `Team` sera chargé depuis la base de données. On aura donc:
 
 - Plusieurs requêtes simples envoyées à la Db
 - Utilisé moins de mémoire dans le cas où on ne voudrait pas utiliser `Team`
