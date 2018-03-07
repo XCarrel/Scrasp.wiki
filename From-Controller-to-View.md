@@ -48,4 +48,7 @@ slist.Insert(0, (new SelectListItem { Text = "-- Aucun --", Value = "0" }));
 ViewBag.StoryTypes_id = slist;
 ```
 
-Il faudra naturellement veiller à traiter explicitement le cas de la valeur 0 dans le contrôleur: `if (story.StoryTypes_id == 0) story.StoryTypes_id = null;`
+Il faudra naturellement veiller à traiter explicitement le cas de la valeur 0 dans le contrôleur: 
+```
+if (story.StoryTypes_id == 0) story.StoryTypes_id = null;
+```
