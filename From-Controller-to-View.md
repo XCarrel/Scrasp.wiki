@@ -45,7 +45,7 @@ Le problème c'est qu'on force l'utilisateur à choisir une valeur de la liste. 
 ```
 List<SelectListItem> slist = new SelectList(db.StoryTypes, "id", "typeName", story.StoryTypes_id).ToList();
 slist.Insert(0, (new SelectListItem { Text = "-- Aucun --", Value = "0" }));
-ViewBag.Sprints_id = slist;
+ViewBag.StoryTypes_id = slist;
 ```
 
 Il faudra naturellement veiller à traiter explicitement le cas de la valeur 0 dans le contrôleur: `if (story.StoryTypes_id == 0) story.StoryTypes_id = null;`
