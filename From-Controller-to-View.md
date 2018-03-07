@@ -31,3 +31,21 @@ Le contrôleur aura préparé un objet de type Fleet qu'il passe à la vue:
 
             return View(fleet);
 ```
+
+# Permettre un non-choix dans une dropdown list
+
+Pour permettre à la vue de générer une dropdown list pour un champ, Visual studio génère le code suivant:
+
+```
+ViewBag.StoryTypes_id = new SelectList(db.StoryTypes, "id", "typeName", story.StoryTypes_id);
+```
+
+Le problème c'est qu'on force l'utilisateur à choisir une valeur de la liste. Or il se pourrait qu'il veuille en fait indiquer qu'aucun des éléments de la liste ne s'applique. Dans ce cas, nous allons rajouter une option à cet effet dans la liste:
+
+```
+List<SelectListItem> slist = new SelectList(db.StoryTypes, "id", "typeName", story.StoryTypes_id).ToList();
+slist.Insert(0, (new SelectListItem { Text = "-- Aucun --", Value = "0" }));
+ViewBag.Sprints_id = slist;
+```
+
+Il faudra naturellement veiller à traiter explicitement le cas de la valeur 0 dans le contrôleur: `if (story.StoryTypes_id == 0) story.StoryTypes_id = null;`
