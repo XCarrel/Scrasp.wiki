@@ -39,3 +39,30 @@ namespace Models
     }
 }
 ```
+
+Si on veut ajouter des attributs et/ou méthode à la classe Job pour les besoins de notre application, on le fera dans un autre fichier avec:
+
+```
+//------------------------------------------------------------------------------
+// Application-specific attributes and methods
+
+namespace Models
+{
+    public partial class Job
+    {
+        private int state;
+        
+        public int GetState()
+        {
+            return state;
+        }
+
+        public void ToggleState()
+        {
+            state = (state == 0 ? 1 : 0);
+        }
+    }
+}
+```
+
+Plus d'informations: [ici](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/partial-classes-and-methods)
