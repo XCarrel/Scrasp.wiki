@@ -1,5 +1,3 @@
-# Data annotations
-
 Les annotations permettent d'attacher des caractéristiques particulières au attributs publics d'une classe.
 Les trois usages principaux sont:
 
