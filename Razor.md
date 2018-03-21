@@ -38,5 +38,5 @@ Pour inclure cette sous-vue - par exemple - dans la vue `Stock.cshtml` qui a la 
       @Html.Partial("ProductList.cshtml",Model.Products)
 ```
 
-Ce code sous-entend que la vue `ProductList.cshtml` se trouve dans le même dossier que `Stock.cshtml`. Ce n'est pas très bon car notre sous-vue s'occupe de produits, indépendamment du stock. On préfèrera donc la mettre dans le dossier `Products` avec les autres vues traitant de produits. On doit alors la référencer plus précisément à l'usage, avec: `@Html.Partial("~/Views/Products/ProductList.cshtml",Model.Products)
+Ce code sous-entend que la vue `ProductList.cshtml` se trouve dans le même dossier que `Stock.cshtml`. Ce n'est pas très bon car notre sous-vue s'occupe de produits, indépendamment du stock. On préfèrera donc la mettre dans le dossier `Products` avec les autres vues traitant de produits. On doit alors la référencer plus précisément à l'usage, avec: `@Html.Partial("~/Views/Products/ProductList.cshtml",Model.Products)`
 
