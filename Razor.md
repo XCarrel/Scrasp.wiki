@@ -18,7 +18,7 @@ Une section qui doit être rendue dans le layout est déclarée dans la vue avec
 
 # Sous-vues
 
-Il n'est pas rare que des pages différentes contiennent des ensembles de données similaires. Prenons l'exemple d'une gestion de bibliothèque: une page de gestion de stock contiendra une liste de livres (tous les livres) et la page d'une personne aussi (ceux qu'elle a empruntés). Il est donc judicieux de ne définir qu'une seule fois la présentation d'une liste de livres et de l'utiliser dans deux vues différentes.
+Il n'est pas rare que des pages différentes contiennent des ensembles de données similaires. Prenons l'exemple d'une gestion de bibliothèque: une page de gestion de rayon contiendra une liste de livres (tous les livres du rayon) et la page d'une personne aussi (ceux qu'elle a empruntés). Il est donc judicieux de ne définir qu'une seule fois la présentation d'une liste de livres et de l'utiliser dans deux vues différentes.
 
 Avec Razor, cela se fait au moyen de 'vues partielles'.
 
