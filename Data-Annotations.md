@@ -149,3 +149,18 @@ public class Product
     public int ProductID { get; set; }
 }
 ```
+
+# Format de saisie
+
+Les annotations permettent également au framework de générer des champs de saisie adaptés au type de donnée.
+
+Annotons par exemple un champ de la classe `Product` comme ceci;
+```
+public class Product
+{
+    [DataType(DataType.Date)]
+    public DateTime ReleaseDate { get; set; }
+}
+```
+
+Un champ d'édition déclaré avec `@Html.EditorFor(model => model.ReleaseDate)` produira un champ avec un 'DatePicker' et une validation de format de date. Plus précisément, le html suivant: `<input class="..." data-val="true" ... type="date" ...>`
