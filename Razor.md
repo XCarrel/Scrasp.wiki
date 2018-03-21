@@ -27,7 +27,7 @@ Pour créer une sous-vue - par exemple - de livres:
 2. Nom = 'BookList'
 3. Choisir un modèle de liste, `Book` comme modèle et cocher l'option 'vue partielle'
 
-On constate que la vue générée a `@model IEnumerable<Models.Book>` pour modèle, donc un collection d'objets Book.
+On constate que la vue générée a `@model IEnumerable<Models.Book>` pour modèle, donc une collection d'objets Book.
 
 Pour inclure cette sous-vue - par exemple - dans la vue `Shelf.cshtml` qui a la classe `Shelf` comme modèle (cette dernière ayant un attribut de navigation Books qui contient une liste de livres):
 ```
