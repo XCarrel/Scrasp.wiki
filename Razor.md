@@ -22,21 +22,21 @@ Il n'est pas rare que des pages différentes contiennent des ensembles de donné
 
 Avec Razor, cela se fait au moyen de 'vues partielles'.
 
-Pour créer une sous-vue - par exemple - de produits:
-1. Clic droit sur le dossier des vues concernant les produits -> Ajouter une vue
-2. Choisir un modèle de liste, Produit comme modèle et cocher l'option 'vue partielle'
+Pour créer une sous-vue - par exemple - de livres:
+1. Clic droit sur le dossier des vues concernant les livres -> Ajouter une vue
+2. Nom = 'BookList'
+3. Choisir un modèle de liste, `Book` comme modèle et cocher l'option 'vue partielle'
 
-On constate que la vue générée a `@model IEnumerable<Models.Poduct>` pour modèle, donc un collection d'objets Product.
+On constate que la vue générée a `@model IEnumerable<Models.Book>` pour modèle, donc un collection d'objets Book.
 
-Pour inclure cette sous-vue - par exemple - dans la vue `Stock.cshtml` qui a la classe Stock comme modèle (cette dernière ayant un attribut de navigation Products qui contient une liste de produits):
+Pour inclure cette sous-vue - par exemple - dans la vue `Shelf.cshtml` qui a la classe `Shelf` comme modèle (cette dernière ayant un attribut de navigation Books qui contient une liste de livres):
 ```
-      @model Models.Stock
+      @model Models.Shelf
 
       ...
 
-      <h4>Produits (sous-vue)</h4>
-      @Html.Partial("ProductList.cshtml",Model.Products)
+      <h4>Livres (sous-vue)</h4>
+      @Html.Partial("~/Views/Books/BookList.cshtml",Model.Books)
 ```
-
-Ce code sous-entend que la vue `ProductList.cshtml` se trouve dans le même dossier que `Stock.cshtml`. Ce n'est pas très bon car notre sous-vue s'occupe de produits, indépendamment du stock. On préfèrera donc la mettre dans le dossier `Products` avec les autres vues traitant de produits. On doit alors la référencer plus précisément à l'usage, avec: `@Html.Partial("~/Views/Products/ProductList.cshtml",Model.Products)`
-
+On relèvera le chemin d'accès à la sous-vue. 
+`BookList.cshtml` se doit d'être indépendante du contexte d'utilisation ('Shelf' en l'occurrence) car elle est appelée à être utilisée dans plusieurs contextes différents. On la mettra dans le dossier `Books` avec les autres vues traitant de livres. On est alors obligé de la référencer précisément avec son chemin d'accès complet.
