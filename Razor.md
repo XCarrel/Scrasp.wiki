@@ -38,5 +38,6 @@ Pour inclure cette sous-vue - par exemple - dans la vue `Shelf.cshtml` qui a la 
       <h4>Livres (sous-vue)</h4>
       @Html.Partial("~/Views/Books/BookList.cshtml",Model.Books)
 ```
-On relèvera le chemin d'accès à la sous-vue. 
+On relèvera le chemin d'accès à la sous-vue.
+
 `BookList.cshtml` se doit d'être indépendante du contexte d'utilisation ('Shelf' en l'occurrence) car elle est appelée à être utilisée dans plusieurs contextes différents. On la mettra dans le dossier `Books` avec les autres vues traitant de livres. On est alors obligé de la référencer précisément avec son chemin d'accès complet.
