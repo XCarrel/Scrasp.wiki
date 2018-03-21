@@ -163,4 +163,4 @@ public class Product
 }
 ```
 
-Un champ d'édition déclaré avec `@Html.EditorFor(model => model.ReleaseDate)` produira un champ avec un 'DatePicker' et une validation de format de date. Plus précisément, le html suivant: `<input class="..." data-val="true" ... type="date" ...>`
+Un champ d'édition déclaré avec `@Html.EditorFor(model => model.ReleaseDate)` produira un champ avec un 'DatePicker' et une validation de format de date. Plus précisément, le html suivant: `<input name="ReleaseDate" class="..." data-val="true" ... type="date" ...>`
